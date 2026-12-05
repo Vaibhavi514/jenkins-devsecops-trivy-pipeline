@@ -1,0 +1,7 @@
+workflow-aggregator
+git
+configuration-as-code
+junit
+timestamper
+docker-workflow
+credentials-binding

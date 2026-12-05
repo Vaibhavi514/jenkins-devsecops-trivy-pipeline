@@ -1,0 +1,30 @@
+services:
+  release-gate-api:
+    build: .
+    container_name: devsecops-release-gate-api
+    ports:
+      - "8080:8080"
+    environment:
+      APP_NAME: devsecops-release-gate-api
+      APP_ENV: local-compose
+      PORT: "8080"
+      MAX_CRITICAL_VULNS: "0"
+      MAX_HIGH_VULNS: "5"
+    restart: unless-stopped
+
+  jenkins:
+    build:
+      context: ./jenkins
+    container_name: devsecops-jenkins-controller
+    ports:
+      - "8081:8080"
+      - "50000:50000"
+    environment:
+      JENKINS_ADMIN_PASSWORD: "${JENKINS_ADMIN_PASSWORD:-admin123}"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

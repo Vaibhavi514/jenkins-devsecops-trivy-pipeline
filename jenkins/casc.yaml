@@ -1,0 +1,13 @@
+jenkins:
+  systemMessage: "DevSecOps CI/CD Controller — Automated Testing & Trivy Security Gate"
+  numExecutors: 2
+  mode: NORMAL
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          password: "${JENKINS_ADMIN_PASSWORD:-admin123}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
